@@ -1,0 +1,141 @@
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top left, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 40px;
+    }
+.active-red {
+      background: #ff0015 !important;
+      color: #fff !important;
+}
+    .container {
+      width: 95%;
+      max-width: 700px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      padding: 25px;
+      animation: fadeIn 0.7s ease;
+    }
+
+    .card-header {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #43cea2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .card-header i {
+      margin-right: 10px;
+      color: #1a73e8;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .btn-outline-secondary {
+      background: transparent;
+      border: 1px solid #bbb;
+      color: #bbb;
+    }
+    .btn-outline-secondary:hover {
+      background: #1a73e8;
+      border-color: #1a73e8;
+      color: #fff;
+    }
+    .btn-danger {
+      background: #e74c3c;
+      color: #fff;
+      border: none;
+    }
+    .btn-danger:hover {
+      background: #c0392b;
+    }
+
+    /* Form Styling */
+    form {
+      margin-top: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #ddd;
+    }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    /* Darker when focused */
+    select:focus, input:focus {
+      background: rgba(30, 30, 30, 0.9);
+      box-shadow: 0 0 8px #43cea2;
+    }
+
+    /* Dropdown Options Styling */
+    select option {
+      background: #1a1a1a;
+      color: #fff;
+      padding: 10px;
+    }
+    select option:hover {
+      background: #43cea2;
+      color: #111;
+    }
+
+    button[type="submit"] {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      color: #111;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    }
+
+    .confirmation {
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #43cea2;
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }

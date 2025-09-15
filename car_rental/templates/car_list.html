@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>User - Car List</title>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Rentable Admin</h2>
+    <a href="#" class="active"><i class="fa fa-home"></i> Dashboard</a>
+    <a href="{{ url_for('main.admin_bookings') }}"><i class="fa fa-calendar"></i> Bookings</a>
+    <a href="{{ url_for('main.logout') }}" class="active-red"><i class="fa fa-sign-out"></i> Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <link rel="stylesheet" href="../static/css/car_list.css">
+
+    <!-- Car List Table -->
+    <h3 class="section-title">Car List</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Image</th>
+          <th>Car Name</th>
+          <th>Brand</th>
+          <th>Model</th>
+          <th>Price/Day</th>
+          <th>Deposit</th>
+          <th>Fuel Type</th>
+          <th>Average/KM</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for car in cars %}
+        <tr>
+          <td>{{ car.id }}</td>
+          <td>
+            <img src="{{ car.image_url if car.image_url else 'https://via.placeholder.com/80x50?text=No+Image' }}" 
+                 alt="Car Image" 
+                 style="width:80px;height:50px;object-fit:cover;border-radius:6px;">
+          </td>
+          <td>{{ car.car_name }}</td>
+          <td>{{ car.brand }}</td>
+          <td>{{ car.model }}</td>
+          <td>₹{{ car.price_per_day }}</td>
+          <td>₹{{ car.deposit }}</td>
+          <td>{{ car.fuel_type }}</td>
+          <td>{{ car.average_per_km }}</td>
+          <td>
+            <a href="{{ url_for('main.update_car', car_id=car.id) }}" class="btn btn-update">Update</a>
+            <a href="{{ url_for('main.delete_car', car_id=car.id) }}" 
+               class="btn btn-delete"
+               onclick="return confirm('Are you sure you want to delete this car?');">Delete</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="10" style="text-align:center;color:#777;">No cars available</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <script src="../static/js/car_list.js"></script>
+  </div>
+</body>
+</html>

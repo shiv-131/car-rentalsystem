@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Your Car - GoCar.Com</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="../static/css/car_booking.css">
+
+</head>
+<body>
+  <div class="container">
+    <div class="card-header">
+      <span><i class="fa fa-calendar-check"></i> Book Your Car</span>
+      <div>
+        <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline-secondary">&larr; Back</a>
+        <a href="{{ url_for('main.logout') }}" class="btn btn-danger">Logout</a>
+      </div>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+      {% if category != 'login' %} <!-- Exclude login messages -->
+      <div class="alert alert-{{ category }}">
+        {{ message }}
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Booking Form -->
+    <form id="bookingForm" method="POST" action="{{ url_for('main.book_car') }}">
+      <label for="car_id">Select Car</label>
+      <select id="car_id" name="car_id" required>
+        <option value="">-- Choose a Car --</option>
+        {% set selected_car_id = request.args.get('car_id') %}
+        {% for car in cars %}
+        <option value="{{ car.id }}" {% if selected_car_id|int == car.id %}selected{% endif %}>{{ car.car_name }} ({{ car.brand }} {{ car.model }}) - ₹{{ car.price_per_day }}/day</option>
+        {% endfor %}
+      </select>
+
+      <label for="start_date_time">Rental Start Date-Time</label>
+      <input type="datetime-local" id="start_date_time" name="start_date_time" required>
+
+      <label for="end_date_time">Rental End Date-Time</label>
+      <input type="datetime-local" id="end_date_time" name="end_date_time" required>
+
+      <label for="license_no">Driving Licence Number</label>
+      <input type="text" id="license_no" name="license_no" required>
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" name="dob" required>
+
+      <label for="aadhaar">Aadhaar Card Number</label>
+      <input type="text" id="aadhaar" name="aadhaar" required pattern="\d{12}" title="Enter 12 digit Aadhaar number">
+
+      <button type="submit">Confirm Booking</button>
+    </form>
+
+    <div id="confirmationMessage" class="confirmation"></div>
+  </div>
+
+
+  <script src="../static/js/car_booking.js"></script>
+
+</body>
+</html>
+
+
+
+

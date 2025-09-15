@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Available Cars - Rentable</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="../static/css/user_cars.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>Rentable</h2>
+        <a href="#" class="active"><i class="fa fa-list"></i> Available Cars</a>
+        <a href="{{ url_for('main.dashboard') }}"><i class="fa fa-user"></i> Your Profile</a>
+        <a href="{{ url_for('main.logout') }}" class="active-red"><i class="fa fa-sign-out"></i> Logout</a>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <h2>All Cars & Availability</h2>
+            <div id="clock"></div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search..." onkeyup="filterCars()">
+            <select id="filterSelect" onchange="updateSubFilter()">
+                <option value="all">Filter By</option>
+                <option value="brand">Brand</option>
+                <option value="price">Price Range</option>
+                <option value="model">Model</option>
+            </select>
+            <select id="subFilterSelect" onchange="filterCars()">
+                <option value="all">Select Option</option>
+            </select>
+        </div>
+
+        <div style="margin-top: 20px;" id="carList">
+            {% for car in cars %}
+            <div class="car-card">
+                {% if car.image_url %}
+                <img src="{{ car.image_url }}" class="car-img" alt="{{ car.car_name }}">
+                {% else %}
+                <div class="car-img">No Image</div>
+                {% endif %}
+                <div class="car-info">
+                    <div class="car-name">{{ car.car_name }}</div>
+                    <div class="car-meta">Brand: {{ car.brand }} | Model: {{ car.model }} | ₹{{ car.price_per_day }}/day | Average: {{ car.average_per_km }} KM</div>
+                </div>
+                <span class="badge badge-available">Available</span>
+                <a href="{{ url_for('main.book_car') }}?car_id={{ car.id }}" class="btn btn-success" style="margin-left:20px;">Book Now</a>
+
+            </div>
+            {% else %}
+            <div style="text-align:center; color:#888;">No cars found.</div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="../static/js/user_cars.js"></script>
+
+</body>
+</html>
+

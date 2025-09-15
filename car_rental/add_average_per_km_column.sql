@@ -1,0 +1,2 @@
+ALTER TABLE cars
+ADD COLUMN average_per_km FLOAT DEFAULT 0.0;

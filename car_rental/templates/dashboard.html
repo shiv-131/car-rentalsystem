@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - Car Rental Service</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <!-- Ensure Font Awesome is included -->
+  <link rel="stylesheet" href="../static/css/dashboard.css">
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Rentable</h2>
+    <a href="#" class="active"><i class="fa fa-user"></i> Your Profile</a>
+    <a href="{{ url_for('main.book_car') }}"><i class="fa fa-car"></i> Book a Car</a>
+    <a href="{{ url_for('main.view_cars') }}"><i class="fa fa-list"></i> Available Cars</a>
+    <a href="{{ url_for('main.logout') }}" class="active-red"><i class="fa fa-sign-out"></i> Logout</a>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div class="main">
+    <div class="header">
+      <div class="welcome">
+        <h2 id="greeting">Welcome, {{ user.name }} 👋</h2>
+        <p>Here’s your profile and recent activity.</p>
+      </div>
+      <div id="clock"></div>
+    </div>
+
+    <!-- Profile Summary Cards -->
+    <div class="cards">
+      <div class="card">
+        <h3>Email</h3>
+        <p>{{ user.email }}</p>
+      </div>
+      <div class="card">
+        <h3>Phone</h3>
+        <p>{{ user.phone }}</p>
+      </div>
+    </div>
+
+    <!-- User Bookings Table -->
+    <h3 class="section-title">Your Bookings</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Car</th>
+          <th>Model</th>
+          <th>Start Date</th>
+          <th>End Date</th>
+          <th>Total Price</th>
+          <th>Deposit</th>
+          <th>Fuel Type</th>
+          <th>Status</th>
+          <th>Action</th>
+          <th>Image</th>
+          <th>Average/KM</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for b in bookings %}
+        <tr>
+          <td>{{ b.car_name }}</td>
+          <td>{{ b.model }}</td>
+          <td>{{ b.start_date }}</td>
+          <td>{{ b.end_date }}</td>
+          <td>₹{{ b.total_price }}</td>
+          <td>₹{{ b.deposit }}</td>
+          <td>{{ b.fuel_type }}</td>
+          <td>
+            {% if b.status == 'Booked' %}
+              <span class="badge badge-booked">Booked</span>
+            {% elif b.status == 'Cancelled' %}
+              <span class="badge badge-cancelled">Cancelled</span>
+            {% elif b.status == 'Completed' %}
+              <span class="badge badge-completed">Completed</span>
+            {% else %}
+              <span class="badge">{{ b.status }}</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if b.status == 'Booked' %}
+              <a href="{{ url_for('main.cancel_booking', booking_id=b.id) }}" style="color:#e63946;font-weight:bold;">Cancel</a>
+            {% else %}
+              -
+            {% endif %}
+          </td>
+          <td><img src="{{ b.image_url }}" alt="Car Image" style="width:100px;height:auto;"></td>
+          <td>{{ b.average_per_km }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="11" style="text-align:center;color:#777;">No bookings yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const userName = "{{ user.name }}";
+  </script>
+  <script src="../static/js/dashboard.js"></script>
+
+</body>
+</html>

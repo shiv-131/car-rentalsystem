@@ -1,0 +1,234 @@
+body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top left, #072431, #082631, #0b2a37);
+      color: #fff;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 200px; /* Minimized width */
+      background: rgba(20, 20, 20, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 2px 0 10px rgba(0,0,0,0.4);
+      padding: 20px;
+    }
+    .sidebar h2 {
+      color: #43cea2;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .sidebar a {
+      display: block;
+      color: #ddd;
+      text-decoration: none;
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin: 8px 0;
+      transition: 0.3s;
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background: #1a73e8;
+      color: #fff;
+    }
+    .sidebar a i {
+      margin-right: 10px; /* Add spacing between icon and text */
+      font-size: 1.2rem; /* Adjust icon size */
+      vertical-align: middle; /* Align icon with text */
+    }
+.active-red {
+      background: #ff0015 !important;
+      color: #fff !important;
+}
+    /* Main Dashboard */
+    .main {
+      margin-left: 220px; /* Adjusted margin to match sidebar width */
+      padding: 30px;
+      flex: 1;
+      overflow-x: auto; /* Ensure horizontal scrolling for wide tables */
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .welcome h2 {
+      margin: 0;
+      font-size: 1.7rem;
+      color: #43cea2;
+    }
+    .welcome p {
+      margin-top: 5px;
+      color: #bbb;
+    }
+    #clock {
+      font-size: 1rem;
+      color: #ff9800;
+      font-weight: bold;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+      color: #ddd;
+    }
+    th {
+      background: rgba(0,0,0,0.4);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    tr:nth-child(even) {
+      background: rgba(255,255,255,0.03);
+    }
+    tr:hover {
+      background: none; /* Disable background change */
+      transition: none; /* Disable transition */
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      margin: 5px;
+    }
+    .btn-update { background: #1a73e8; color: #fff; }
+    .btn-delete { background: #e63946; color: #fff; }
+    .btn-add {
+  background: #43cea2;
+  color: #111;
+  padding: 8px 20px;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  font-weight: bold;
+  width: auto;
+  cursor: pointer;
+}
+.form-control{
+  padding: 8px 10px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: #d3d2d2;
+    outline: none;
+    transition: background 0.2s;
+}
+
+/* Focus state */
+select.form-control:focus {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 8px rgba(26, 115, 232, 0.5);
+}
+
+/* Style the dropdown arrow */
+select.form-control::after {
+    content: "▼";
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #ccc;
+}
+
+/* Style the option elements */
+select.form-control option {
+    background-color: #2c3e50;  /* dark option background */
+    color: #fff;
+    padding: 10px;
+}
+
+/* Hover effect for options (only works in some browsers) */
+select.form-control option:hover {
+    background-color: #1a73e8;
+    color: #fff;
+}
+    .btn:hover { opacity: 0.85; }
+
+    /* Section Titles */
+    h3.section-title {
+      margin-top: 20px;
+      margin-bottom: 12px;
+      font-size: 1.5rem;
+      color: #1a73e8;
+      letter-spacing: 0.5px;
+    }
+
+    /* Badges */
+    .badge {
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .badge-available { background: #43cea2; color: #111; }
+    .badge-booked { background: #1a73e8; }
+    .badge-cancelled { background: #e63946; }
+    .badge-completed { background: #43cea2; color:#111; }
+
+    /* Add Car Form */
+    .add-car-container {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      margin-top: 20px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .form-card {
+      display: flex;
+      flex-direction: column;
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 12px;
+      /* Remove hover animations */
+    }
+    .form-card:hover {
+      transform: none; /* Disable transform animation */
+      box-shadow: none; /* Disable shadow animation */
+    }
+    .form-card label {
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #1a73e8;
+    }
+    .form-card input {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      outline: none;
+      transition: background 0.2s;
+    }
+    .form-card input::placeholder {
+      color: #ccc;
+    }
+    .form-card input:focus {
+      background: rgba(255,255,255,0.25);
+    }

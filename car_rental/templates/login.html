@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Car Rental Service</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('https://www.livemint.com/lm-img/img/2024/05/30/original/porschr_1717068330125.jpg') no-repeat center/cover;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Dark overlay for readability */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .login-container {
+      position: relative;
+      background: rgba(20, 20, 20, 0.45); /* semi-transparent */
+      backdrop-filter: blur(10px); /* glass effect */
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .login-container h2 {
+      margin-bottom: 20px;
+      color: #43cea2;
+      font-size: 1.8rem;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.8);
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-top: 12px;
+      font-weight: bold;
+      color: #eee;
+      font-size: 0.95rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      backdrop-filter: blur(4px);
+    }
+
+    input::placeholder {
+      color: #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, #43cea2, #185a9d);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: transform 0.2s, background 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #36a98c, #124b7a);
+    }
+
+    p {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #ddd;
+    }
+
+    a {
+      color: #43cea2;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Back to Home Button */
+    .back-btn {
+      margin-top: 10px;
+      background: #ff9800;
+      color: white;
+    }
+
+    .back-btn:hover {
+      background: #e68900;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+    <form method="POST" action="/login">
+      <label for="email">Email Address</label>
+      <input type="email" name="email" placeholder="Enter email address" required>
+
+      <label for="password">Password</label>
+      <input type="password" name="password" placeholder="Enter password" required>
+
+      <button type="submit">Login</button>
+    </form>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <p style="color:{{ 'lightgreen' if category == 'success' else 'red' }}; text-align:center;">
+            {{ message }}
+          </p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <p>Don’t have an account? <a href="{{ url_for('main.register') }}">Sign Up</a></p>
+    <button class="back-btn" onclick="window.location.href='{{ url_for('main.home') }}'">Back to Home</button>
+  </div>
+</body>
+</html>

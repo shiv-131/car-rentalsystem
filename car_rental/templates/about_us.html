@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us - Car Rental</title>
+ 
+  <link rel="stylesheet" href="../static/css/about_us.css">
+
+</head>
+<body>
+
+  <!-- Login Button at top-left -->
+  <button class="login-btn" onclick="window.location.href='{{ url_for('main.home') }}'">&#8592; Home</button>
+
+  <h1>Best Car Rental Service With Us</h1>
+
+  <!-- Locations -->
+  <div class="locations">
+    <div class="card">
+      <img src="https://media.istockphoto.com/id/1396387056/photo/crowd-in-front-of-historical-monument-in-pune.jpg?s=612x612&w=0&k=20&c=U1GAH6gZcE4dWffAOWk0DO4Hz7x7bGiEuiCUPHf6Izc=" alt="Pune">
+      <h3>Pune</h3>
+      <button>Show</button>
+    </div>
+    <div class="card">
+      <img src="https://t4.ftcdn.net/jpg/00/47/49/01/360_F_47490128_JLClMTbZyVdxl3OW2m8H4vJHW7hDZ8Jj.jpg" alt="Hyderabad">
+      <h3>Hyderabad</h3>
+      <button>Show</button>
+    </div>
+    <div class="card">
+      <img src="https://www.justahotels.com/wp-content/uploads/2024/10/Places-To-Explore-In-Ahmedabad.png" alt="Ahmedabad">
+      <h3>Ahmedabad</h3>
+      <button>Show</button>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <div class="about-section">
+    <div class="about-text">
+      <h2>RideNow</h2>
+      <p>
+        RideNow is a next-generation car rental service, designed to eliminate the cost and hassles of owning a vehicle. With RideNow, you can enjoy the freedom of driving a luxury car on demand—without worrying about parking fees, maintenance, or long-term commitments. Whether it’s a weekend getaway, a night out, or a business trip, RideNow lets you pay only for the time you drive. Bringing the convenience of flexible rentals to more people, RideNow makes premium car experiences accessible across the city like never before.
+      </p>
+    </div>
+
+    <div class="about-stats">
+      <div class="stat-box">
+        <h3>Established</h3>
+        <p>2015</p>
+      </div>
+      <div class="stat-box">
+        <h3>Cars in fleet</h3>
+        <p>95</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

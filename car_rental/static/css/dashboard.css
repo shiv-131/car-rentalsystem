@@ -1,0 +1,154 @@
+body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top left, #072431, #082631, #0b2a37);
+      color: #fff;
+      display: flex;
+    }
+.active-red {
+      background: #ff0015 !important;
+      color: #fff !important;
+}
+    /* Sidebar */
+    .sidebar {
+      width: 150px; /* Further reduced width from 180px to 150px */
+      background: rgba(20, 20, 20, 0.95);
+      backdrop-filter: blur(10px);
+      height: 100vh;
+      padding: 20px;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.4);
+      position: fixed;
+      left: 0;
+      top: 0;
+    }
+    .sidebar h2 {
+      color: #43cea2;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .sidebar a {
+      display: block;
+      color: #ddd;
+      text-decoration: none;
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin: 8px 0;
+      transition: 0.3s;
+      text-align: center; /* Center align text */
+    }
+    .sidebar a:hover, .sidebar a.active {
+      background: #1a73e8;
+      color: #fff;
+    }
+    .sidebar a i {
+      margin-right: 10px; /* Add spacing between icon and text */
+      font-size: 1.2rem; /* Adjust icon size */
+      vertical-align: middle; /* Align icon with text */
+    }
+
+    /* Main Dashboard */
+    .main {
+      margin-left: 170px; /* Adjusted margin to match the new sidebar width */
+      padding: 30px;
+      flex: 1;
+    }
+
+    /* Header with clock */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .welcome h2 {
+      margin: 0;
+      font-size: 1.7rem;
+      color: #43cea2;
+    }
+    .welcome p {
+      margin-top: 5px;
+      color: #bbb;
+    }
+
+    #clock {
+      font-size: 1rem;
+      color: #ff9800;
+      font-weight: bold;
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+    .card h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: #1a73e8;
+    }
+    .card p {
+      margin: 10px 0 0;
+      font-size: 1.05rem;
+      color: #eee;
+    }
+
+    /* Section Titles */
+    h3.section-title {
+      margin-top: 40px;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+      color: #1a73e8;
+      letter-spacing: 0.5px;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+    th, td {
+      padding: 14px;
+      text-align: center;
+      color: #ddd;
+    }
+    th {
+      background: rgba(0,0,0,0.4);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    tr:nth-child(even) {
+      background: rgba(255,255,255,0.03);
+    }
+    tr:hover {
+      background: rgba(255,255,255,0.15);
+      transition: 0.2s;
+    }
+
+    .badge {
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .badge-booked { background: #1a73e8; }
+    .badge-cancelled { background: #e63946; }
+    .badge-completed { background: #43cea2; color:#111; }

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Booked Cars</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="../static/css/admin_bookings.css">
+
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Rentable</h2>
+    <a href="#" class="active"><i class="fa fa-calendar"></i> Bookings</a>
+    <a href="{{ url_for('main.admin_dashboard') }}"><i class="fa fa-home"></i> Dashboard</a>
+    <a href="{{ url_for('main.logout') }}" class="active-red"><i class="fa fa-sign-out"></i> Logout</a>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="header">
+      <h2>All Booked Cars</h2>
+      <div id="clock"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span><i class="fa fa-list"></i> Bookings Table</span>
+        <a href="{{ url_for('main.admin_dashboard') }}" class="btn btn-outline-secondary">&larr; Back</a>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="🔍 Search bookings...">
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table id="bookingsTable">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>User</th>
+              <th>Car</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+              <th>Total Price</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.id }}</td>
+                <td>{{ booking.user_name }}</td>
+                <td>{{ booking.car_name }}</td>
+                <td>{{ booking.start_date }}</td>
+                <td>{{ booking.end_date }}</td>
+                <td>₹{{ booking.total_price }}</td>
+                <td>{{ booking.status or 'N/A' }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7" style="text-align:center; color:#888;">No bookings found.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="../static/js/admin_bookings.js"></script>
+
+</body>
+</html>

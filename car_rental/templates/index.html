@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Rental Service</title>
+
+  <link rel="stylesheet" href="../static/css/index.css">
+
+</head>
+<body>
+  <header>
+    <h1>Go Car</h1>
+    <nav>
+      <a href="">Home</a>
+      <a href="{{ url_for('main.about_us') }}">About Us</a>
+      <a href="{{ url_for('main.contact') }}">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2> Car Rental Service</h2>
+    <p>Affordable. Reliable. Convenient.</p>
+    <button onclick="window.location.href='{{ url_for('main.login') }}'">Book Now</button>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Car Rental Service. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>

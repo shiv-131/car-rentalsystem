@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify OTP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='form.css') }}">
+
+  <link rel="stylesheet" href="../static/css/verify_otp.css">
+
+</head>
+<body>
+    <div class="container">
+        <h2>Verify Your Email</h2>
+        <form method="POST">
+            <label for="otp">Enter OTP sent to your email</label>
+            <input type="text" id="otp" name="otp" maxlength="6" required>
+            <button type="submit">Verify</button>
+        </form>
+    </div>
+
+    <script src="../static/js/verify_otp.js"></script>   
+
+</body>
+</html>

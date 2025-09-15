@@ -1,0 +1,162 @@
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url("https://www.hdwallpapers.in/download/black_car_in_black_background_hd_black_background-1920x1080.jpg") no-repeat center center/cover;
+      background-attachment: fixed;
+      color: #fff;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(0, 0, 0, 0.5);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+    .top-bar button {
+      background: linear-gradient(90deg, #ff0000, #ff0101);
+      
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+    .top-bar button:hover {
+      background: linear-gradient(90deg, #2bb889, #0d3f6e);
+      transform: scale(1.05);
+    }
+
+    /* Container styling */
+    .container {
+      display: flex;
+      justify-content: center;
+      padding: 100px 30px 30px;
+    }
+
+    .contact-form {
+      width: 500px;
+      padding: 25px;
+      border-radius: 15px;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(15px) saturate(150%);
+      -webkit-backdrop-filter: blur(15px) saturate(150%);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .contact-form h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+      color: #00ffcc;
+      text-align: center;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.8);
+    }
+
+    .contact-form p {
+      font-size: 14px;
+      margin-bottom: 20px;
+      color: #eee;
+      text-align: center;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    .contact-form textarea {
+      height: 100px;
+      resize: none;
+    }
+
+    .contact-form button[type="submit"] {
+      background: linear-gradient(90deg, #43cea2, #185a9d);
+      color: #fff;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: bold;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .contact-form button[type="submit"]:hover {
+      background: linear-gradient(90deg, #2bb889, #0d3f6e);
+      transform: scale(1.05);
+    }
+
+    .branches {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 30px 0;
+      padding: 0 20px;
+      gap: 20px;
+    }
+
+    .branch {
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(15px) saturate(150%);
+      -webkit-backdrop-filter: blur(15px) saturate(150%);
+      padding: 20px;
+      margin: 10px;
+      border-radius: 12px;
+      width: 280px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .branch h3 {
+      margin: 0;
+      font-size: 18px;
+      color: #00ffcc;
+    }
+
+    .branch p {
+      font-size: 14px;
+      color: #eee;
+      margin: 8px 0;
+    }
+
+    .branch a {
+      color: #43cea2;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    .branch a:hover {
+      color: #00ffcc;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 100px 15px 30px;
+      }
+      .contact-form {
+        width: 100%;
+      }
+      .branches {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
